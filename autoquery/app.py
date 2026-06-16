@@ -180,21 +180,3 @@ STUDY TIP
                 st.error("Could not parse the AI response. Please try again.")
             except Exception as e:
                 st.error(f"Something went wrong: {str(e)}")
-
-st.markdown("---")
-
-st.markdown('<div class="section-label">About the developer</div>', unsafe_allow_html=True)
-st.markdown("<p style='font-size:15px;color:#888;line-height:1.75;margin-bottom:1rem'>Systems engineer and automation data analyst based in Enugu, Nigeria. Working across data engineering, machine learning, and full-stack web development — building production-ready tools with free-tier infrastructure.</p>", unsafe_allow_html=True)
-
-col1, col2 = st.columns(2)
-with col1:
-    st.markdown('<div class="about-card"><div class="about-card-label">Previous project</div><div class="about-card-val">Ke-Netflix</div></div>', unsafe_allow_html=True)
-    st.markdown('<div class="about-card"><div class="about-card-label">Stack</div><div class="about-card-val">Python · NLP · APIs</div></div>', unsafe_allow_html=True)
-with col2:
-    st.markdown('<div class="about-card"><div class="about-card-label">Previous project</div><div class="about-card-val">FanHub 2026</div></div>', unsafe_allow_html=True)
-    st.markdown('<div class="about-card"><div class="about-card-label">Powered by</div><div class="about-card-val">Gemini (Google)</div></div>', unsafe_allow_html=True)
-
-st.markdown(
-    "<p style='text-align:center;font-size:12px;color:#444;margin-top:1.5rem'>Built with ElevenLabs · Leonardo.ai · Gamma.app · AutoQuery by Kene</p>",
-    unsafe_allow_html=True
-)
