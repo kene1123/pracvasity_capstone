@@ -1,5 +1,5 @@
 import streamlit as st
-import anthropic
+import google.generativeai as genai
 import json
 
 st.set_page_config(
@@ -65,9 +65,19 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
     margin-top: 0.5rem;
 }
 .divider { height: 0.5px; background: #1e1e1e; margin: 1rem 0; }
+.about-card {
+    background: #13161A;
+    border: 0.5px solid #1e1e1e;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+}
+.about-card-label { font-size: 11px; color: #444; margin-bottom: 4px; }
+.about-card-val { font-size: 14px; color: #e0e0e0; font-weight: 500; }
 </style>
 """, unsafe_allow_html=True)
 
+genai.configure(api_key=st.secrets["GOOGLE_API_KEY"])
 
 st.markdown('<div class="badge">AutoQuery</div>', unsafe_allow_html=True)
 st.markdown('<div class="hero-title">AI research summarizer</div>', unsafe_allow_html=True)
@@ -111,13 +121,9 @@ Respond ONLY with a valid JSON object. No markdown, no backticks, no preamble. E
 
         with st.spinner("Generating summary…"):
             try:
-                client = anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
-                response = client.messages.create(
-                    model="claude-sonnet-4-6",
-                    max_tokens=1000,
-                    messages=[{"role": "user", "content": prompt}]
-                )
-                raw = response.content[0].text
+                model = genai.GenerativeModel("gemini-1.5-flash")
+                response = model.generate_content(prompt)
+                raw = response.text
                 clean = raw.replace("```json", "").replace("```", "").strip()
                 data = json.loads(clean)
 
@@ -176,7 +182,19 @@ STUDY TIP
                 st.error(f"Something went wrong: {str(e)}")
 
 st.markdown("---")
+
+st.markdown('<div class="section-label">About the developer</div>', unsafe_allow_html=True)
+st.markdown("<p style='font-size:15px;color:#888;line-height:1.75;margin-bottom:1rem'>Systems engineer and automation data analyst based in Enugu, Nigeria. Working across data engineering, machine learning, and full-stack web development — building production-ready tools with free-tier infrastructure.</p>", unsafe_allow_html=True)
+
+col1, col2 = st.columns(2)
+with col1:
+    st.markdown('<div class="about-card"><div class="about-card-label">Previous project</div><div class="about-card-val">Ke-Netflix</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="about-card"><div class="about-card-label">Stack</div><div class="about-card-val">Python · NLP · APIs</div></div>', unsafe_allow_html=True)
+with col2:
+    st.markdown('<div class="about-card"><div class="about-card-label">Previous project</div><div class="about-card-val">FanHub 2026</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="about-card"><div class="about-card-label">Powered by</div><div class="about-card-val">Gemini (Google)</div></div>', unsafe_allow_html=True)
+
 st.markdown(
-    "<p style='text-align:center;font-size:12px;color:#444'>Built by Kene · Systems Engineer & Data Analyst · Powered by Claude (Anthropic)</p>",
+    "<p style='text-align:center;font-size:12px;color:#444;margin-top:1.5rem'>Built with ElevenLabs · Leonardo.ai · Gamma.app · AutoQuery by Kene</p>",
     unsafe_allow_html=True
 )
