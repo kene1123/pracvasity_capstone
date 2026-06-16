@@ -121,7 +121,7 @@ Respond ONLY with a valid JSON object. No markdown, no backticks, no preamble. E
 
         with st.spinner("Generating summary…"):
             try:
-                model = genai.GenerativeModel("gemini-1.5-flash")
+                model = genai.GenerativeModel("gemini-2.5-flash")
                 response = model.generate_content(prompt)
                 raw = response.text
                 clean = raw.replace("```json", "").replace("```", "").strip()
